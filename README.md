@@ -100,7 +100,7 @@ The primary goal of this project is to detect and classify 2x2, 2x4, 2x6 and 2x8
   </table>
 </div>
 
-**Results:** 56 objects were found in 14 photos: 47 received a brick size and 9 were marked as undefined.
+**Results:** 58 objects were found in 14 photos: 47 received a brick size and 11 were marked as undefined.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
