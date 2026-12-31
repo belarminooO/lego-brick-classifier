@@ -1,0 +1,199 @@
+<a id="readme-top"></a>
+
+<!-- PROJECT HEADER -->
+<div align="center">
+  <h3 align="center">LEGO Brick Classifier</h3>
+
+  <p align="center">
+    Finds LEGO bricks in photos and identifies their size with classical computer vision
+    <br />
+    <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/belarminooO/PIV-TP1/issues">Report Bug</a>
+    ·
+    <a href="https://github.com/belarminooO/PIV-TP1/issues">Request Feature</a>
+  </p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+        <li><a href="#features--key-highlights">Features & Key Highlights</a></li>
+      </ul>
+    </li>
+    <li><a href="#processing-pipeline">Processing Pipeline</a></li>
+    <li><a href="#lessons-learned">Lessons Learned</a></li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation--running-locally">Installation & Running Locally</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+---
+
+<!-- ABOUT THE PROJECT -->
+## About The Project
+
+<div align="center">
+  <img src="preview/pipeline.png" alt="From the mask to the classified bricks" width="800">
+  <br>
+  <em>From the mask to the classified bricks</em>
+</div>
+
+This repository contains **LEGO Brick Classifier**, an academic project developed from scratch in **2025** for the *Image and Vision Processing (Processamento de Imagem e Visão)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Miguel Ferreira**.
+
+The primary goal of this project is to detect and classify 2x2, 2x4, 2x6 and 2x8 bricks without machine learning, using only colour, shape and proportions.
+
+> [!NOTE]
+> The notebook is written in Portuguese.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+### Built With
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+### Features & Key Highlights
+
+**Background Removal:** a colour mask separates the bricks from the blue background.
+
+<div align="center">
+  <img src="preview/histogram.png" alt="Colour histogram used to choose the mask limits" width="640">
+  <br>
+  <em>Colour histogram used to choose the mask limits</em>
+</div>
+
+**Rotation Independent:** the minimum-area rectangle measures a brick at any angle.
+
+**Rejects Other Shapes:** objects that do not fill their rectangle, or have different proportions, are marked as undefined.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="preview/result-0.jpg" alt="Mixed bricks" width="240"><br><em>Mixed bricks</em></td>
+      <td align="center"><img src="preview/result-5.jpg" alt="Connected bricks" width="240"><br><em>Connected bricks</em></td>
+      <td align="center"><img src="preview/result-10.jpg" alt="2x4 bricks" width="240"><br><em>2x4 bricks</em></td>
+    </tr>
+  </table>
+</div>
+
+**Results:** 56 objects were found in 14 photos: 47 received a brick size and 9 were marked as undefined.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- PROCESSING PIPELINE -->
+## Processing Pipeline
+
+```mermaid
+flowchart LR
+    A[Photo] --> B[Colour mask]
+    B --> C[Morphology: close, open, erode, dilate]
+    C --> D[Contours]
+    D --> E[Minimum-area rectangle]
+    E --> F{Fills at least 89%?}
+    F -- no --> U[Undefined]
+    F -- yes --> G[Compare the proportions]
+```
+
+| Brick | Accepted length / width |
+| --- | --- |
+| 2x2 | 1.00 to 1.07 |
+| 2x4 | 1.80 to 2.44 |
+| 2x6 | 3.15 to 3.57 |
+| 2x8 | 4.24 to 4.86 |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- LESSONS LEARNED -->
+## Lessons Learned
+
+* **Morphology order matters:** closing fills the reflections on the studs before noise is removed.
+* **Proportions are robust:** the ratio does not depend on the distance to the camera.
+* **Limits of the method:** connected bricks can be seen as one longer brick.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+### Prerequisites
+
+* Python 3.10 or later
+* Jupyter Notebook
+
+### Installation & Running Locally
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/belarminooO/PIV-TP1.git
+   cd PIV-TP1
+   ```
+2. Install the packages
+   ```bash
+   pip install notebook opencv-python numpy matplotlib
+   ```
+3. Open the notebook
+   ```bash
+   jupyter notebook TP1.ipynb
+   ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- USAGE -->
+## Usage
+
+Run all the cells of `TP1.ipynb`. The photos are read from `imagens/` and the masks, isolated bricks and classified images are saved in `resultados/`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- CONTACT -->
+## Contact
+
+Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
+
+Project Link: [https://github.com/belarminooO/PIV-TP1](https://github.com/belarminooO/PIV-TP1)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- ACKNOWLEDGMENTS -->
+## Acknowledgments
+
+* [ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)
+* [OpenCV documentation](https://docs.opencv.org/)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
