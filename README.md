@@ -10,9 +10,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/PIV-TP1/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/lego-brick-classifier/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/PIV-TP1/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/lego-brick-classifier/issues">Request Feature</a>
   </p>
 </div>
 
@@ -154,8 +154,8 @@ flowchart LR
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/PIV-TP1.git
-   cd PIV-TP1
+   git clone https://github.com/belarminooO/lego-brick-classifier.git
+   cd lego-brick-classifier
    ```
 2. Install the packages
    ```bash
@@ -184,7 +184,7 @@ Run all the cells of `TP1.ipynb`. The photos are read from `imagens/` and the ma
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/PIV-TP1](https://github.com/belarminooO/PIV-TP1)
+Project Link: [https://github.com/belarminooO/lego-brick-classifier](https://github.com/belarminooO/lego-brick-classifier)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
