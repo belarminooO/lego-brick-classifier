@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**LEGO Brick Classifier** looks at a photo of LEGO bricks and says which ones are 2x2, 2x4, 2x6 or 2x8. It works with bricks of different colours, at any angle, and it marks the objects that are not one of these bricks.
+
+The interesting part is that there is no machine learning and no training data. The solution uses classical computer vision: a colour mask removes the background, morphological operations clean the mask, and the proportions of each object reveal its type. Every decision can be explained and measured.
+
+The project was developed from scratch in **2025** for the *Image and Vision Processing (Processamento de Imagem e Visão)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Miguel Ferreira**.
+
 <div align="center">
   <img src="preview/pipeline.png" alt="From the mask to the classified bricks" width="800">
   <br>
   <em>From the mask to the classified bricks</em>
 </div>
 
-This repository contains **LEGO Brick Classifier**, an academic project developed from scratch in **2025** for the *Image and Vision Processing (Processamento de Imagem e Visão)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Miguel Ferreira**.
-
-The primary goal of this project is to detect and classify 2x2, 2x4, 2x6 and 2x8 bricks without machine learning, using only colour, shape and proportions.
-
 > [!NOTE]
 > The notebook is written in Portuguese.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -78,7 +76,7 @@ The primary goal of this project is to detect and classify 2x2, 2x4, 2x6 and 2x8
 
 ### Features & Key Highlights
 
-**Background Removal:** a colour mask separates the bricks from the blue background.
+**Background Removal:** a colour mask separates the bricks from the blue background. The limits were chosen with the help of a histogram.
 
 <div align="center">
   <img src="preview/histogram.png" alt="Colour histogram used to choose the mask limits" width="640">
@@ -86,16 +84,23 @@ The primary goal of this project is to detect and classify 2x2, 2x4, 2x6 and 2x8
   <em>Colour histogram used to choose the mask limits</em>
 </div>
 
+**Clean Shapes:** closing, opening, erosion and dilation remove the reflections of the studs and separate bricks that are very close.
+
 **Rotation Independent:** the minimum-area rectangle measures a brick at any angle.
 
 **Rejects Other Shapes:** objects that do not fill their rectangle, or have different proportions, are marked as undefined.
 
 <div align="center">
+  <img src="preview/result-0.jpg" alt="Mixed bricks: each object receives its type" width="640">
+  <br>
+  <em>Mixed bricks: each object receives its type</em>
+</div>
+
+<div align="center">
   <table>
     <tr>
-      <td align="center"><img src="preview/result-0.jpg" alt="Mixed bricks" width="240"><br><em>Mixed bricks</em></td>
-      <td align="center"><img src="preview/result-5.jpg" alt="Connected bricks" width="240"><br><em>Connected bricks</em></td>
-      <td align="center"><img src="preview/result-10.jpg" alt="2x4 bricks" width="240"><br><em>2x4 bricks</em></td>
+      <td align="center"><img src="preview/result-5.jpg" alt="Connected bricks" width="390"><br><em>Connected bricks</em></td>
+      <td align="center"><img src="preview/result-10.jpg" alt="2x4 bricks" width="390"><br><em>2x4 bricks</em></td>
     </tr>
   </table>
 </div>
@@ -137,6 +142,8 @@ flowchart LR
 * **Morphology order matters:** closing fills the reflections on the studs before noise is removed.
 * **Proportions are robust:** the ratio does not depend on the distance to the camera.
 * **Limits of the method:** connected bricks can be seen as one longer brick.
+* **Explainable decisions:** when a brick receives the wrong type, it is possible to see the exact step and value that caused it.
+* **Good photos save code:** a plain background with a colour that no brick has makes the rest of the work much simpler.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
