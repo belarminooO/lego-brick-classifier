@@ -59,9 +59,6 @@ The project was developed from scratch in **2025** for the *Image and Vision Pro
   <em>From the mask to the classified bricks</em>
 </div>
 
-> [!NOTE]
-> The notebook is written in Portuguese.
-
 ### Built With
 
 * ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
